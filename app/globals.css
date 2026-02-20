@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-terminal-border;
+  }
+  
+  body {
+    @apply bg-terminal-bg text-terminal-text font-mono antialiased;
+    @apply bg-grid-pattern bg-grid;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-terminal-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-terminal-border hover:bg-terminal-muted;
+    border-radius: 4px;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-terminal-accent/40 text-terminal-text;
+  }
+}
+
+@layer components {
+  /* Terminal cursor effect */
+  .cursor-blink::after {
+    content: "▊";
+    @apply animate-cursor-blink text-terminal-accent ml-1;
+  }
+
+  /* Scan line effect */
+  .scan-line {
+    position: relative;
+  }
+
+  .scan-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(91, 154, 111, 0.05),
+      transparent
+    );
+    @apply animate-scan;
+    pointer-events: none;
+  }
+
+  /* Terminal box */
+  .terminal-box {
+    @apply bg-terminal-panel border border-terminal-border;
+    @apply rounded-none shadow-lg;
+    position: relative;
+  }
+
+  .terminal-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(91, 154, 111, 0.015) 0%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Glowing text */
+  .text-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply terminal-box px-6 py-3 text-terminal-accent;
+    @apply hover:bg-terminal-accent hover:text-terminal-bg;
+    @apply transition-all duration-300;
+    @apply font-medium tracking-wide;
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 text-terminal-text border border-terminal-border;
+    @apply hover:border-terminal-accent hover:text-terminal-accent;
+    @apply transition-all duration-300;
+  }
+
+  /* Code block */
+  .code-block {
+    @apply terminal-box p-4 text-sm overflow-x-auto;
+    @apply font-mono text-terminal-accent;
+  }
+
+  /* Grid with glow */
+  .grid-glow {
+    background-image:
+      linear-gradient(to right, rgba(91, 154, 111, 0.015) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(91, 154, 111, 0.015) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* ASCII Border */
+  .ascii-border {
+    position: relative;
+  }
+
+  .ascii-border::before {
+    content: "╔" attr(data-title) "═══════╗";
+    @apply absolute -top-6 left-0 text-terminal-muted text-xs;
+  }
+
+  .ascii-border::after {
+    content: "╚════════════════╝";
+    @apply absolute -bottom-6 left-0 text-terminal-muted text-xs;
+  }
+}
+
+@layer utilities {
+  .text-gradient-green {
+    background: linear-gradient(135deg, #5b9a6f 0%, #4a8a5e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #7ab8c4 0%, #5a98a4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animation delays */
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+  .delay-400 {
+    animation-delay: 400ms;
+  }
+}
